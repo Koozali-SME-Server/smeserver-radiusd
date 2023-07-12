@@ -1,0 +1,7 @@
+{
+   if (($radiusd{'PAP'} || 'disabled') eq 'enabled')
+   {
+      push(@authModules, "\tAuth-Type PAP\{\n\t\tpap\n\t\}\n");
+      $OUT = '';
+   }
+}

@@ -1,0 +1,5 @@
+{
+    push(@authModules, "\tAuth-Type PAP\{\n\t\tpap\n\t\}\n");
+    $OUT = '';
+}
+

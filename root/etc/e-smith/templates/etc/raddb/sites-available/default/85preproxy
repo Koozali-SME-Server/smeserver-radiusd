@@ -1,0 +1,28 @@
+pre-proxy \{
+{
+        # Before proxing the request add an Operator-Name attribute identifying
+        # if the operator-name is found for this client.
+        # No need to uncomment this if you have already enabled this in
+        # the authorize section.
+}#       operator-name
+{
+        #  The client requests the CUI by sending a CUI attribute
+        #  containing one zero byte.
+        #  Uncomment the line below if *requesting* the CUI.
+}#       cui
+{
+        #  Uncomment the following line if you want to change attributes
+        #  as defined in the preproxy_users file.
+}#       files
+{
+        #  Uncomment the following line if you want to filter requests
+        #  sent to remote servers based on the rules defined in the
+        #  'attrs.pre-proxy' file.
+}#       attr_filter.pre-proxy
+{
+        #  If you want to have a log of packets proxied to a home
+        #  server, un-comment the following line, and the
+        #  'detail pre_proxy_log' section, above.
+}#       pre_proxy_log
+\}
+

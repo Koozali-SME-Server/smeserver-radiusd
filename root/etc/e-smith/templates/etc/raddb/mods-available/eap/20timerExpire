@@ -1,0 +1,7 @@
+{
+	#  A list is maintained to correlate EAP-Response
+	#  packets with EAP-Request packets.  After a
+	#  configurable length of time, entries in the list
+	#  expire, and are deleted.
+	#       
+}	timer_expire     = 60   

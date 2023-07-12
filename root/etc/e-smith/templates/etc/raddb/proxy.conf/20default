@@ -1,0 +1,10 @@
+{
+#
+#  This realm is for ALL OTHER requests.
+#
+}
+realm DEFAULT \{
+	type		= radius
+	authhost	= LOCAL
+	accthost	= LOCAL
+\}

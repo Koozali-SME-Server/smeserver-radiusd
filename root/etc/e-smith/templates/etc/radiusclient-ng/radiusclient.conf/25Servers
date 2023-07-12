@@ -1,0 +1,3 @@
+authserver      localhost
+acctserver      localhost
+servers         /etc/radiusclient-ng/servers

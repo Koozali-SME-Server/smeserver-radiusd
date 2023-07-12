@@ -1,0 +1,4 @@
+#radiusd daemon
+:programname, startswith, "radiusd"            /var/log/radius/daemon.log
+& stop
+

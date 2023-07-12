@@ -1,0 +1,8 @@
+{
+#  Post-Authentication
+#  Once we KNOW that the user has been authenticated, there are
+#  additional steps we can take.
+}post-auth \{
+        #  Get an address from the IP Pool.
+#       main_pool
+

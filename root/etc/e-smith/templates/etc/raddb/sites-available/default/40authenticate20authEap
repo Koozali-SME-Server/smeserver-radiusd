@@ -1,0 +1,4 @@
+{
+    push(@authModules, "\tAuth-Type EAP\{\n\t\teap\n\t\}\n");
+    $OUT = '';
+}

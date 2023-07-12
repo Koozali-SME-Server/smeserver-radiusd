@@ -1,0 +1,5 @@
+{
+    push(@authModules, "\tAuth-Type CHAP\{\n\t\tchap\n\t\}\n");
+    $OUT = '';
+}
+
