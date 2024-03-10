@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-radiusd
+# Makefile for source rpm: smeserver-radiusd
 # $Id: Makefile,v 1.1 2016/02/05 21:34:34 stephdl Exp $
-NAME := e-smith-radiusd
+NAME := smeserver-radiusd
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

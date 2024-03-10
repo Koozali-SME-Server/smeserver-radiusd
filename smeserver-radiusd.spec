@@ -1,10 +1,10 @@
 # $Id: e-smith-radiusd.spec,v 1.26 2022/04/17 18:27:00 jpp Exp $
 
-Summary: e-smith server and gateway - configure PPTP inbound VPN
-%define name e-smith-radiusd
+Summary: smeserver server and gateway - configure PPTP inbound VPN
+%define name smeserver-radiusd
 Name: %{name}
 %define version 2.6.0
-%define release 24
+%define release 25
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -22,10 +22,14 @@ BuildRequires: e-smith-devtools >= 1.13.1-03
 BuildArchitectures: noarch
 %define stunnelid 451
 
+Provides: e-smith-radiusd
 %description
-e-smith server and gateway - configure radius server
+smeserver server and gateway - configure radius server
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-25.sme
+- Rename to smeserver-radiusd [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-24.sme
 - Roll up patches and move to git repo [SME: 12338]
 
