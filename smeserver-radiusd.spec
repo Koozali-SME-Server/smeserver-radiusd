@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - configure PPTP inbound VPN
 %define name smeserver-radiusd
 Name: %{name}
 %define version 11.0.0
-%define release 2
+%define release 3
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -16,7 +16,8 @@ Requires: smeserver-base >= 4.13.16-27
 Requires: smeserver-lib >= 1.15.1-16
 Requires: freeradius >= 2.1.12
 Requires: freeradius-ldap >= 2.1.12
-Requires: radiusclient-ng >= 0.5.6
+Requires: freeradius-client
+Obsoletes: radiusclient-ng <= 0.5.6
 Obsoletes: radiusclient <= 0.3.2
 BuildRequires: smeserver-devtools >= 1.13.1-03
 BuildArchitectures: noarch
@@ -27,6 +28,9 @@ Provides: e-smith-radiusd
 smeserver server and gateway - configure radius server
 
 %changelog
+* Sun Mar 24 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-3.sme
+- change requirement from radiusclient-ng to freeradius-client [SME: 12526]
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
 - Change Requires: e-smith- to Requires:smeserver-
 
