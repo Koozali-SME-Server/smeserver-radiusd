@@ -17,14 +17,14 @@ foreach (qw(raddb/radiusd.conf raddb/mods-config/files/authorize))
 	user-lock
 	user-modify
 	user-modify-admin
-	e-smith-radiusd-update
+	smeserver-radiusd-update
     ));
 }
 templates2events("/etc/raddb/radiusd.conf", "bootstrap-ldap-save");
 templates2events("/etc/radiusclient-ng/radiusclient.conf", "bootstrap-console-save");
 
-templates2events("/etc/raddb/radiusd.conf", "e-smith-radiusd-update");
-templates2events("/etc/radiusclient-ng/radiusclient.conf", "e-smith-radiusd-update");
+templates2events("/etc/raddb/radiusd.conf", "smeserver-radiusd-update");
+templates2events("/etc/radiusclient-ng/radiusclient.conf", "smeserver-radiusd-update");
 
 foreach (qw(
     raddb/clients.conf
@@ -43,7 +43,7 @@ foreach (qw(
 	domain-modify
 	remoteaccess-update
 	ldap-update
-	e-smith-radiusd-update
+	smeserver-radiusd-update
     ));
 }
 
@@ -57,7 +57,7 @@ foreach (qw(
 	domain-modify
 	remoteaccess-update
 	ldap-update
-	e-smith-radiusd-update 
+	smeserver-radiusd-update 
    ));
 }
 
@@ -78,7 +78,7 @@ foreach $event ( qw(
     safe_symlink("sigterm", "root/etc/e-smith/events/$event/services2adjust/radiusd");
 }
 
-$event="e-smith-radiusd-update";
+$event="smeserver-radiusd-update";
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/radiusd");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/rsyslog");
 templates2events("/etc/rsyslog.conf",$event);
@@ -86,7 +86,7 @@ templates2events("/etc/rsyslog.conf",$event);
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
 
-templates2events("/etc/raddb/certs/radiusd.pem", qw( bootstrap-console-save ssl-update e-smith-radiusd-update) );
+templates2events("/etc/raddb/certs/radiusd.pem", qw( bootstrap-console-save ssl-update smeserver-radiusd-update) );
 safe_symlink("restart", "root/etc/e-smith/events/ssl-update/services2adjust/radiusd");
 
 # activate modules
