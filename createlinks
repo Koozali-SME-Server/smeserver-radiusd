@@ -21,10 +21,10 @@ foreach (qw(raddb/radiusd.conf raddb/mods-config/files/authorize))
     ));
 }
 templates2events("/etc/raddb/radiusd.conf", "bootstrap-ldap-save");
-templates2events("/etc/radiusclient-ng/radiusclient.conf", "bootstrap-console-save");
+templates2events("/etc/radiusclient/radiusclient.conf", "bootstrap-console-save");
 
 templates2events("/etc/raddb/radiusd.conf", "smeserver-radiusd-update");
-templates2events("/etc/radiusclient-ng/radiusclient.conf", "smeserver-radiusd-update");
+templates2events("/etc/radiusclient/radiusclient.conf", "smeserver-radiusd-update");
 
 foreach (qw(
     raddb/clients.conf
@@ -34,7 +34,7 @@ foreach (qw(
     raddb/sites-available/default
     raddb/sites-available/inner-tunnel
     raddb/proxy.conf
-    radiusclient-ng/servers
+    radiusclient/servers
     raddb/mods-config/files/authorize))
 {
     templates2events("/etc/$_", qw(
@@ -48,8 +48,8 @@ foreach (qw(
 }
 
 foreach (qw(
-    radiusclient-ng/dictionary
-    radiusclient-ng/dictionary.microsoft))
+    radiusclient/dictionary
+    radiusclient/dictionary.microsoft))
 {
     templates2events("/usr/share/$_", qw(
 	bootstrap-console-save
