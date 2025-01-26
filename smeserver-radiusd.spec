@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - configure PPTP inbound VPN
 %define name smeserver-radiusd
 Name: %{name}
 %define version 11.0.0
-%define release 9
+%define release 10
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -17,6 +17,8 @@ Requires: smeserver-lib >= 1.15.1-16
 Requires: freeradius >= 2.1.12
 Requires: freeradius-ldap >= 2.1.12
 Requires: freeradius-client
+# daemontools bins in use 
+Requires: /usr/bin/envuidgid
 Obsoletes: radiusclient-ng <= 0.5.6
 Obsoletes: radiusclient <= 0.3.2
 BuildRequires: smeserver-devtools >= 1.13.1-03
@@ -28,6 +30,9 @@ Provides: e-smith-radiusd
 smeserver server and gateway - configure radius server
 
 %changelog
+* Sun Jan 26 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-10.sme
+- prestart script requires daemontools bins [SME: 12566]
+
 * Tue Aug 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
 - fix new log does not fill after log rotate [SME: 12691]
 
@@ -283,13 +288,6 @@ echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 %pre
 /sbin/e-smith/create-system-user stunnel %{stunnelid} \
     'chrooted stunnel user user' /var/log/stunnel/ssl /bin/false
-if [ $1 -gt 1 ] ; then
-  if [ -e /var/service/radiusd/run ] ; then
-        /usr/bin/sv d radiusd
-        /usr/bin/sv d radiusd/log
-  fi
-fi
-
 
 %clean 
 rm -rf $RPM_BUILD_ROOT
