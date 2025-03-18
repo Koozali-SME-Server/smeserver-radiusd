@@ -82,6 +82,8 @@ $event="smeserver-radiusd-update";
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/radiusd");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/rsyslog");
 templates2events("/etc/rsyslog.conf",$event);
+templates2events("/etc/raddb/certs/dh", $event);
+
 # systemd-specific action mandatory for this package-update event
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
@@ -93,4 +95,13 @@ safe_symlink("restart", "root/etc/e-smith/events/ssl-update/services2adjust/radi
 #safe_symlink("../mods-available/realm", "root/etc/raddb/mods-enabled/realm");
 safe_symlink("../mods-available/ldap", "root/etc/raddb/mods-enabled/ldap");
 safe_symlink("../mods-available/smbpasswd", "root/etc/raddb/mods-enabled/smbpasswd");
+
+
+$event = "dhparam-update";
+templates2events("/etc/raddb/certs/dh", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/radiusd");
+
+$event = "smeserver-base-update";
+templates2events("/etc/raddb/certs/dh", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/radiusd");
 
